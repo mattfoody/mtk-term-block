@@ -1,0 +1,206 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ */
+
+.wp-block-create-block-mtk-term-block {
+	&.mtk-term-grid {
+		display: grid;
+		gap: 1.5rem;
+		width: 100%;
+
+		// Desktop columns (default, 1024px and above)
+		&.mtk-term-grid--columns-desktop-1 {
+			grid-template-columns: repeat(1, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-2 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-3 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-4 {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-5 {
+			grid-template-columns: repeat(5, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-6 {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		// Tablet columns (481px - 1023px)
+		@media (max-width: 1023px) {
+			&.mtk-term-grid--columns-tablet-1 {
+				grid-template-columns: repeat(1, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-2 {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-3 {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-4 {
+				grid-template-columns: repeat(4, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-5 {
+				grid-template-columns: repeat(5, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-6 {
+				grid-template-columns: repeat(6, 1fr);
+			}
+		}
+
+		// Mobile columns (up to 480px)
+		@media (max-width: 480px) {
+			&.mtk-term-grid--columns-mobile-1 {
+				grid-template-columns: repeat(1, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-2 {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-3 {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-4 {
+				grid-template-columns: repeat(4, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-5 {
+				grid-template-columns: repeat(5, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-6 {
+				grid-template-columns: repeat(6, 1fr);
+			}
+		}
+
+		// Backward compatibility with old column classes
+		&.mtk-term-grid--columns-1 {
+			grid-template-columns: repeat(1, 1fr);
+		}
+
+		&.mtk-term-grid--columns-2 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		&.mtk-term-grid--columns-3 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		&.mtk-term-grid--columns-4 {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		&.mtk-term-grid--columns-5 {
+			grid-template-columns: repeat(5, 1fr);
+		}
+
+		&.mtk-term-grid--columns-6 {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		@media (max-width: 1023px) {
+			&.mtk-term-grid--columns-3,
+			&.mtk-term-grid--columns-4,
+			&.mtk-term-grid--columns-5,
+			&.mtk-term-grid--columns-6 {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 480px) {
+			&.mtk-term-grid--columns-1,
+			&.mtk-term-grid--columns-2,
+			&.mtk-term-grid--columns-3,
+			&.mtk-term-grid--columns-4,
+			&.mtk-term-grid--columns-5,
+			&.mtk-term-grid--columns-6 {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	.mtk-term-item {
+		overflow: hidden;
+		border-radius: 8px;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		background: #fff;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+		&:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		}
+	}
+
+	.mtk-term-link {
+		display: block;
+		text-decoration: none;
+		color: inherit;
+		height: 100%;
+	}
+
+	.mtk-term-image {
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		overflow: hidden;
+		background: #f5f5f5;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.mtk-term-image-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #e0e0e0;
+		color: #999;
+
+		.dashicons {
+			font-size: 48px;
+			width: 48px;
+			height: 48px;
+		}
+	}
+
+	.mtk-term-content {
+		padding: 1rem;
+		text-align: center;
+	}
+
+	.mtk-term-title {
+		margin: 0 0 0.5rem 0;
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: #333;
+	}
+
+	.mtk-term-count {
+		display: block;
+		font-size: 0.875rem;
+		color: #666;
+	}
+}

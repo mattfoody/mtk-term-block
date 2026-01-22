@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "create-block/mtk-term-block",
+	"version": "0.1.0",
+	"title": "Mtk Term Block",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Display taxonomy terms in a grid layout.",
+	"example": {},
+	"attributes": {
+		"taxonomy": {
+			"type": "string",
+			"default": ""
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"includeTerms": {
+			"type": "array",
+			"default": []
+		},
+		"excludeTerms": {
+			"type": "array",
+			"default": []
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsDesktop": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "mtk-term-block",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

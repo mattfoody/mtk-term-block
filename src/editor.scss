@@ -1,0 +1,15 @@
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+.wp-block-create-block-mtk-term-block {
+	.mtk-term-block-placeholder {
+		padding: 2rem;
+		text-align: center;
+		color: #666;
+		background: #f5f5f5;
+		border: 2px dashed #ccc;
+		border-radius: 4px;
+		margin: 0;
+	}
+}
