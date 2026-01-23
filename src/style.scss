@@ -34,6 +34,22 @@
 			grid-template-columns: repeat(6, 1fr);
 		}
 
+		&.mtk-term-grid--columns-desktop-7 {
+			grid-template-columns: repeat(7, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-8 {
+			grid-template-columns: repeat(8, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-9 {
+			grid-template-columns: repeat(9, 1fr);
+		}
+
+		&.mtk-term-grid--columns-desktop-10 {
+			grid-template-columns: repeat(10, 1fr);
+		}
+
 		// Tablet columns (481px - 1023px)
 		@media (max-width: 1023px) {
 			&.mtk-term-grid--columns-tablet-1 {
@@ -58,6 +74,22 @@
 
 			&.mtk-term-grid--columns-tablet-6 {
 				grid-template-columns: repeat(6, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-7 {
+				grid-template-columns: repeat(7, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-8 {
+				grid-template-columns: repeat(8, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-9 {
+				grid-template-columns: repeat(9, 1fr);
+			}
+
+			&.mtk-term-grid--columns-tablet-10 {
+				grid-template-columns: repeat(10, 1fr);
 			}
 		}
 
@@ -86,6 +118,22 @@
 			&.mtk-term-grid--columns-mobile-6 {
 				grid-template-columns: repeat(6, 1fr);
 			}
+
+			&.mtk-term-grid--columns-mobile-7 {
+				grid-template-columns: repeat(7, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-8 {
+				grid-template-columns: repeat(8, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-9 {
+				grid-template-columns: repeat(9, 1fr);
+			}
+
+			&.mtk-term-grid--columns-mobile-10 {
+				grid-template-columns: repeat(10, 1fr);
+			}
 		}
 
 		// Backward compatibility with old column classes
@@ -113,11 +161,31 @@
 			grid-template-columns: repeat(6, 1fr);
 		}
 
+		&.mtk-term-grid--columns-7 {
+			grid-template-columns: repeat(7, 1fr);
+		}
+
+		&.mtk-term-grid--columns-8 {
+			grid-template-columns: repeat(8, 1fr);
+		}
+
+		&.mtk-term-grid--columns-9 {
+			grid-template-columns: repeat(9, 1fr);
+		}
+
+		&.mtk-term-grid--columns-10 {
+			grid-template-columns: repeat(10, 1fr);
+		}
+
 		@media (max-width: 1023px) {
 			&.mtk-term-grid--columns-3,
 			&.mtk-term-grid--columns-4,
 			&.mtk-term-grid--columns-5,
-			&.mtk-term-grid--columns-6 {
+			&.mtk-term-grid--columns-6,
+			&.mtk-term-grid--columns-7,
+			&.mtk-term-grid--columns-8,
+			&.mtk-term-grid--columns-9,
+			&.mtk-term-grid--columns-10 {
 				grid-template-columns: repeat(2, 1fr);
 			}
 		}
@@ -128,7 +196,11 @@
 			&.mtk-term-grid--columns-3,
 			&.mtk-term-grid--columns-4,
 			&.mtk-term-grid--columns-5,
-			&.mtk-term-grid--columns-6 {
+			&.mtk-term-grid--columns-6,
+			&.mtk-term-grid--columns-7,
+			&.mtk-term-grid--columns-8,
+			&.mtk-term-grid--columns-9,
+			&.mtk-term-grid--columns-10 {
 				grid-template-columns: 1fr;
 			}
 		}

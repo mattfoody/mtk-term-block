@@ -51,7 +51,23 @@
 		},
 		"showCount": {
 			"type": "boolean",
-			"default": true
+			"default": false
+		},
+		"parentTerm": {
+			"type": "number",
+			"default": 0
+		},
+		"useQueriedParent": {
+			"type": "boolean",
+			"default": false
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "name"
+		},
+		"order": {
+			"type": "string",
+			"default": "ASC"
 		}
 	},
 	"supports": {

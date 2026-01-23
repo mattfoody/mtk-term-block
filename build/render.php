@@ -7,26 +7,51 @@
  * @var WP_Block $block              The block instance.
  */
 
-$taxonomy         = isset( $attributes['taxonomy'] ) ? $attributes['taxonomy'] : '';
-$show_empty       = isset( $attributes['showEmpty'] ) ? $attributes['showEmpty'] : false;
-$include_terms    = isset( $attributes['includeTerms'] ) ? array_map( 'intval', $attributes['includeTerms'] ) : array();
-$exclude_terms    = isset( $attributes['excludeTerms'] ) ? array_map( 'intval', $attributes['excludeTerms'] ) : array();
-$columns          = isset( $attributes['columns'] ) ? absint( $attributes['columns'] ) : 3;
-$columns_desktop  = isset( $attributes['columnsDesktop'] ) ? absint( $attributes['columnsDesktop'] ) : $columns;
-$columns_tablet   = isset( $attributes['columnsTablet'] ) ? absint( $attributes['columnsTablet'] ) : ( isset( $attributes['columnsDesktop'] ) ? $columns_desktop : $columns );
-$columns_mobile   = isset( $attributes['columnsMobile'] ) ? absint( $attributes['columnsMobile'] ) : 1;
-$show_image       = isset( $attributes['showImage'] ) ? $attributes['showImage'] : true;
-$show_title       = isset( $attributes['showTitle'] ) ? $attributes['showTitle'] : true;
-$show_count       = isset( $attributes['showCount'] ) ? $attributes['showCount'] : true;
+$taxonomy          = isset( $attributes['taxonomy'] ) ? $attributes['taxonomy'] : '';
+$show_empty        = isset( $attributes['showEmpty'] ) ? $attributes['showEmpty'] : false;
+$include_terms     = isset( $attributes['includeTerms'] ) ? array_map( 'intval', $attributes['includeTerms'] ) : array();
+$exclude_terms     = isset( $attributes['excludeTerms'] ) ? array_map( 'intval', $attributes['excludeTerms'] ) : array();
+$parent_term       = isset( $attributes['parentTerm'] ) ? intval( $attributes['parentTerm'] ) : 0;
+$use_queried_parent = isset( $attributes['useQueriedParent'] ) ? $attributes['useQueriedParent'] : false;
+$order_by          = isset( $attributes['orderBy'] ) ? $attributes['orderBy'] : 'name';
+$order             = isset( $attributes['order'] ) ? strtoupper( $attributes['order'] ) : 'ASC';
+$columns           = isset( $attributes['columns'] ) ? absint( $attributes['columns'] ) : 3;
+$columns_desktop   = isset( $attributes['columnsDesktop'] ) ? absint( $attributes['columnsDesktop'] ) : $columns;
+$columns_tablet    = isset( $attributes['columnsTablet'] ) ? absint( $attributes['columnsTablet'] ) : ( isset( $attributes['columnsDesktop'] ) ? $columns_desktop : $columns );
+$columns_mobile    = isset( $attributes['columnsMobile'] ) ? absint( $attributes['columnsMobile'] ) : 1;
+$show_image        = isset( $attributes['showImage'] ) ? $attributes['showImage'] : true;
+$show_title        = isset( $attributes['showTitle'] ) ? $attributes['showTitle'] : true;
+$show_count        = isset( $attributes['showCount'] ) ? $attributes['showCount'] : true;
 
 if ( empty( $taxonomy ) || ! taxonomy_exists( $taxonomy ) ) {
 	return;
 }
 
+// Determine parent term
+if ( $use_queried_parent ) {
+	$queried_object = get_queried_object();
+	if ( $queried_object && isset( $queried_object->term_id ) ) {
+		$parent_term = $queried_object->term_id;
+	} else {
+		$parent_term = 0;
+	}
+}
+
 $args = array(
 	'taxonomy'   => $taxonomy,
-	'hide_empty' => ! $show_empty,
+	'hide_empty' => false, // Get all terms first, filter empty later
 );
+
+// Set parent term
+if ( $parent_term > 0 ) {
+	$args['parent'] = $parent_term;
+} elseif ( $parent_term === -1 ) {
+	// -1 means all terms (no parent filter)
+	// Don't set parent parameter
+} else {
+	// 0 means top-level terms only
+	$args['parent'] = 0;
+}
 
 // If include terms is set, use it; otherwise, if exclude terms is set, exclude them
 if ( ! empty( $include_terms ) ) {
@@ -35,7 +60,20 @@ if ( ! empty( $include_terms ) ) {
 	$args['exclude'] = $exclude_terms;
 }
 
+// Set order
+$args['orderby'] = $order_by;
+$args['order']   = $order;
+
 $terms = get_terms( $args );
+
+// Filter empty terms after getting results (so include/exclude works properly)
+if ( ! $show_empty && ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+	$terms = array_filter( $terms, function( $term ) {
+		return $term->count > 0;
+	} );
+	// Re-index array after filtering
+	$terms = array_values( $terms );
+}
 
 if ( is_wp_error( $terms ) || empty( $terms ) ) {
 	return;
